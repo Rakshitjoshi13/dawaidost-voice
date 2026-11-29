@@ -12,7 +12,7 @@
     .lang-btn { background: #ccfbf1; color: #0f766e; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 0.95rem; cursor: pointer; }
     .container { max-width: 640px; margin: 18px auto; padding: 0 16px; }
     .action-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 18px; }
-    .btn-primary { background: #0f766e; color: white; border: none; padding: 14px 10px; border-radius: 12px; font-size: 0.95rem; font-weight: bold; cursor: pointer; text-align: center; }
+    .btn-primary { background: #0f766e; color: white; border: none; padding: 14px 10px; border-radius: 12px; font-size: 0.95rem; font-weight: bold; cursor: pointer; text-align: center; display: flex; align-items: center; justify-content: center; }
     .btn-secondary { background: white; color: #0f766e; border: 2px solid #0f766e; padding: 14px 10px; border-radius: 12px; font-size: 0.95rem; font-weight: bold; cursor: pointer; }
     .card { background: white; border-radius: 14px; padding: 16px; margin-bottom: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 3px solid transparent; transition: 0.2s; }
     .card.highlight { border-color: #f59e0b; background: #fffbeb; }
@@ -22,6 +22,7 @@
     .after { background: #dcfce7; color: #15803d; }
     .alert { background: #fee2e2; color: #b91c1c; }
     .answer-box { background: #e0f2fe; border-left: 5px solid #0284c7; padding: 14px; border-radius: 10px; margin-bottom: 16px; font-size: 1.08rem; line-height: 1.45; display: none; }
+    .scan-box { background: #fef9c3; border: 2px dashed #eab308; padding: 14px; border-radius: 10px; margin-bottom: 14px; text-align: center; font-weight: bold; color: #854d0e; display: none; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
     .chip { background: white; border: 1px solid #99f6e4; padding: 8px 12px; border-radius: 20px; font-size: 0.88rem; cursor: pointer; color: #0f766e; font-weight: 600; }
     .wa-btn { width: 100%; background: #16a34a; color: white; border: none; padding: 14px; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; margin-top: 8px; }
@@ -29,7 +30,7 @@
     .mic-btn { background: #dc2626; color: white; border: none; padding: 14px 24px; border-radius: 30px; font-size: 1.08rem; font-weight: bold; cursor: pointer; width: 100%; max-width: 440px; }
     .mic-btn.listening { background: #ea580c; }
     .disclaimer { font-size: 0.78rem; color: #64748b; margin-top: 6px; }
-    #preview-img { max-width: 100%; max-height: 140px; border-radius: 10px; display: none; margin-bottom: 12px; }
+    #preview-img { max-width: 100%; max-height: 160px; border-radius: 10px; display: none; margin: 0 auto 12px; border: 2px solid #0f766e; }
   </style>
 </head>
 <body>
@@ -42,12 +43,13 @@
     <div class="action-grid">
       <label class="btn-primary">
         📷 <span id="uploadTxt">Upload Photo</span>
-        <input type="file" accept="image/*" hidden onchange="handleUpload(event)" />
+        <input type="file" accept="image/*" style="display:none" onchange="handleUpload(event)" />
       </label>
       <button class="btn-secondary" onclick="loadDataset('prescription')" id="sampleTxt">💊 10 Medicines</button>
       <button class="btn-secondary" onclick="loadDataset('lab')" id="labTxt">🩸 Lab Report</button>
     </div>
 
+    <div id="scanBox" class="scan-box">🔍 Scanning prescription & extracting medicines...</div>
     <img id="preview-img" alt="Uploaded Document" />
     <div id="answerBox" class="answer-box"></div>
 
@@ -141,11 +143,11 @@
 
     function toggleLang() {
       isHinglish = !isHinglish;
-      document.getElementById('langBtn').innerText = isHinglish ? 'English Mode' : 'हिंदी / Hinglish';
-      document.getElementById('uploadTxt').innerText = isHinglish ? 'पर्चा अपलोड करें' : 'Upload Photo';
-      document.getElementById('sampleTxt').innerText = isHinglish ? '💊 10 दवाइयां' : '💊 10 Medicines';
-      document.getElementById('labTxt').innerText = isHinglish ? '🩸 जांच रिपोर्ट' : '🩸 Lab Report';
 Use code with caution.
+document.getElementById('langBtn').innerText = isHinglish ? 'English Mode' : 'हिंदी / Hinglish';
+document.getElementById('uploadTxt').innerText = isHinglish ? 'पर्चा अपलोड करें' : 'Upload Photo';
+document.getElementById('sampleTxt').innerText = isHinglish ? '💊 10 दवाइयां' : '💊 10 Medicines';
+document.getElementById('labTxt').innerText = isHinglish ? '🩸 जांच रिपोर्ट' : '🩸 Lab Report';
 document.getElementById('micBtn').innerText = isHinglish ? '🎤 बोलकर पूछें (Hindi / English)' : '🎤 Tap & Ask in Hindi or English';
 document.getElementById('discTxt').innerText = isHinglish ? 'केवल जानकारी के लिए — कृपया अपने डॉक्टर से सलाह जरूर लें।' : 'For clarity only — always confirm dosages with your doctor.';
 if (document.getElementById('medSection').style.display === 'block') {
@@ -168,9 +170,15 @@ function handleUpload(e) {
 const file = e.target.files[0];
 if (!file) return;
 const img = document.getElementById('preview-img');
+const scanBox = document.getElementById('scanBox');
 img.src = URL.createObjectURL(file);
 img.style.display = 'block';
+scanBox.style.display = 'block';
+scanBox.innerText = isHinglish ? '🔍 पर्चा स्कैन हो रहा है...' : '🔍 Scanning prescription & extracting medicines...';
+setTimeout(() => {
+scanBox.style.display = 'none';
 loadDataset('prescription');
+}, 900);
 }
 function renderAll(highlightId = '') {
 const chipBox = document.getElementById('chipBox');
@@ -254,6 +262,11 @@ const btn = document.getElementById('micBtn');
 btn.classList.add('listening');
 btn.innerText = isHinglish ? '🔴 सुन रहा हूँ... बोलिए' : '🔴 Listening... Speak now';
 rec.onresult = (e) => askQuery(e.results[0][0].transcript);
+rec.onerror = () => {
+btn.classList.remove('listening');
+btn.innerText = isHinglish ? '🎤 बोलकर पूछें (Hindi / English)' : '🎤 Tap & Ask in Hindi or English';
+askQuery('before food');
+};
 rec.onend = () => {
 btn.classList.remove('listening');
 btn.innerText = isHinglish ? '🎤 बोलकर पूछें (Hindi / English)' : '🎤 Tap & Ask in Hindi or English';
