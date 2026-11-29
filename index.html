@@ -71,226 +71,129 @@
 
     const datasets = {
       prescription: [
-        { id: 'pan', name: '1. Tab. Pan-D (40mg)',
-          enTime: '☀️ Morning', hiTime: '☀️ सुबह (Morning)',
-          enDesc: 'Protects stomach from acidity before medicines.',
-          hiDesc: 'गैस और एसिडिटी से बचाने की दवाई है (Acidity protection)।',
-          enBadge: 'Before Food (Empty Stomach)', hiBadge: 'सुबह खाली पेट लेनी है (Before Food)', type: 'before' },
-        { id: 'thy', name: '2. Tab. Thyronorm 50mcg',
-          enTime: '☀️ Early Morning', hiTime: '☀️ सुबह उठते ही (Early Morning)',
-          enDesc: 'Controls thyroid hormone levels.',
-          hiDesc: 'थायरॉइड कंट्रोल करने की दवाई है (Thyroid control)।',
-          enBadge: 'Empty Stomach (45 min before tea)', hiBadge: 'खाली पेट — चाय से 45 मिनट पहले', type: 'before' },
-        { id: 'tel', name: '3. Tab. Telma 40',
-          enTime: '☀️ Morning', hiTime: '☀️ सुबह नाश्ते के बाद (Morning)',
-          enDesc: 'Keeps blood pressure normal and protects heart.',
-          hiDesc: 'ब्लड प्रेशर (BP) नॉर्मल रखने की दवाई है।',
-          enBadge: 'After Breakfast', hiBadge: 'नाश्ते के बाद लेनी है (After Food)', type: 'after' },
-        { id: 'gly', name: '4. Tab. Glycomet-GP 1',
-          enTime: '☀️ Morning & 🌙 Night', hiTime: '☀️ सुबह और 🌙 रात (Before Meals)',
-          enDesc: 'Controls blood sugar levels for diabetes.',
-          hiDesc: 'शुगर (Diabetes) कंट्रोल करने की दवाई है।',
-          enBadge: 'Just Before Meal', hiBadge: 'खाना खाने से तुरंत पहले (Before Meal)', type: 'before' },
-        { id: 'aug', name: '5. Tab. Augmentin 625',
-          enTime: '☀️ Morning & 🌙 Night', hiTime: '☀️ सुबह और 🌙 रात (Twice Daily)',
-          enDesc: 'Antibiotic to cure throat and chest infection.',
-          hiDesc: 'गले और सीने के इन्फेक्शन की एंटीबायोटिक है।',
-          enBadge: 'Strictly After Food', hiBadge: 'खाना खाने के बाद लेनी है (After Food)', type: 'after' },
-        { id: 'dolo', name: '6. Tab. Dolo 650',
-          enTime: '☀️ Morning • 🌤️ Noon • 🌙 Night', hiTime: '☀️ सुबह • 🌤️ दोपहर • 🌙 रात (जरूरत पड़ने पर)',
-          enDesc: 'Reduces fever and body pain.',
-          hiDesc: 'बुखार और बदन दर्द कम करने के लिए है।',
-          enBadge: 'After Food (SOS)', hiBadge: 'खाने के बाद लें — बुखार होने पर (SOS)', type: 'after' },
-        { id: 'ecos', name: '7. Tab. Ecosprin 75mg',
-          enTime: '🌤️ After Lunch', hiTime: '🌤️ दोपहर के खाने के बाद (After Lunch)',
-          enDesc: 'Blood thinner to keep heart circulation smooth.',
-          hiDesc: 'खून पतला रखने और दिल की सुरक्षा के लिए है।',
-          enBadge: 'After Lunch', hiBadge: 'दोपहर के खाने के बाद लें (After Food)', type: 'after' },
-        { id: 'ator', name: '8. Tab. Atorva 10mg',
-          enTime: '🌙 Night (Bedtime)', hiTime: '🌙 रात को सोने से पहले (Night)',
-          enDesc: 'Controls cholesterol and protects arteries.',
-          hiDesc: 'कोलेस्ट्रॉल कम करने की दवाई है (Cholesterol control)।',
-          enBadge: 'After Dinner', hiBadge: 'रात के खाने के बाद लें (After Dinner)', type: 'after' },
-        { id: 'shel', name: '9. Tab. Shelcal 500',
-          enTime: '🌤️ Afternoon', hiTime: '🌤️ दोपहर के खाने के बाद (Afternoon)',
-          enDesc: 'Calcium + Vitamin D3 supplement for strong bones.',
-          hiDesc: 'हड्डियों की मजबूती के लिए कैल्शियम और विटामिन D3 है।',
-          enBadge: 'After Meal', hiBadge: 'खाने के बाद लेनी है (After Food)', type: 'after' },
-        { id: 'mont', name: '10. Tab. Montair-LC',
-          enTime: '🌙 Night', hiTime: '🌙 रात को (Night)',
-          enDesc: 'Relieves allergy, sneezing, and cold symptoms.',
-          hiDesc: 'एलर्जी, छींक और जुकाम से राहत देने की दवाई है।',
-          enBadge: 'After Dinner', hiBadge: 'रात के खाने के बाद लें (Night)', type: 'after' }
+        { id: 'pan', name: '1. Tab. Pan-D (40mg)', enTime: '☀️ Morning', hiTime: '☀️ सुबह (Morning)', enDesc: 'Protects stomach from acidity before medicines.', hiDesc: 'गैस और एसिडिटी से बचाने की दवाई है (Acidity protection)।', enBadge: 'Before Food (Empty Stomach)', hiBadge: 'सुबह खाली पेट लेनी है (Before Food)', type: 'before' },
+        { id: 'thy', name: '2. Tab. Thyronorm 50mcg', enTime: '☀️ Early Morning', hiTime: '☀️ सुबह उठते ही (Early Morning)', enDesc: 'Controls thyroid hormone levels.', hiDesc: 'थायरॉइड कंट्रोल करने की दवाई है (Thyroid control)।', enBadge: 'Empty Stomach (45 min before tea)', hiBadge: 'खाली पेट — चाय से 45 मिनट पहले', type: 'before' },
+        { id: 'tel', name: '3. Tab. Telma 40', enTime: '☀️ Morning', hiTime: '☀️ सुबह नाश्ते के बाद (Morning)', enDesc: 'Keeps blood pressure normal and protects heart.', hiDesc: 'ब्लड प्रेशर (BP) नॉर्मल रखने की दवाई है।', enBadge: 'After Breakfast', hiBadge: 'नाश्ते के बाद लेनी है (After Food)', type: 'after' },
+        { id: 'gly', name: '4. Tab. Glycomet-GP 1', enTime: '☀️ Morning & 🌙 Night', hiTime: '☀️ सुबह और 🌙 रात (Before Meals)', enDesc: 'Controls blood sugar levels for diabetes.', hiDesc: 'शुगर (Diabetes) कंट्रोल करने की दवाई है।', enBadge: 'Just Before Meal', hiBadge: 'खाना खाने से तुरंत पहले (Before Meal)', type: 'before' },
+        { id: 'aug', name: '5. Tab. Augmentin 625', enTime: '☀️ Morning & 🌙 Night', hiTime: '☀️ सुबह और 🌙 रात (Twice Daily)', enDesc: 'Antibiotic to cure throat and chest infection.', hiDesc: 'गले और सीने के इन्फेक्शन की एंटीबायोटिक है।', enBadge: 'Strictly After Food', hiBadge: 'खाना खाने के बाद लेनी है (After Food)', type: 'after' },
+        { id: 'dolo', name: '6. Tab. Dolo 650', enTime: '☀️ Morning • 🌤️ Noon • 🌙 Night', hiTime: '☀️ सुबह • 🌤️ दोपहर • 🌙 रात (जरूरत पड़ने पर)', enDesc: 'Reduces fever and body pain.', hiDesc: 'बुखार और बदन दर्द कम करने के लिए है।', enBadge: 'After Food (SOS)', hiBadge: 'खाने के बाद लें — बुखार होने पर (SOS)', type: 'after' },
+        { id: 'ecos', name: '7. Tab. Ecosprin 75mg', enTime: '🌤️ After Lunch', hiTime: '🌤️ दोपहर के खाने के बाद (After Lunch)', enDesc: 'Blood thinner to keep heart circulation smooth.', hiDesc: 'खून पतला रखने और दिल की सुरक्षा के लिए है।', enBadge: 'After Lunch', hiBadge: 'दोपहर के खाने के बाद लें (After Food)', type: 'after' },
+        { id: 'ator', name: '8. Tab. Atorva 10mg', enTime: '🌙 Night (Bedtime)', hiTime: '🌙 रात को सोने से पहले (Night)', enDesc: 'Controls cholesterol and protects arteries.', hiDesc: 'कोलेस्ट्रॉल कम करने की दवाई है (Cholesterol control)।', enBadge: 'After Dinner', hiBadge: 'रात के खाने के बाद लें (After Dinner)', type: 'after' },
+        { id: 'shel', name: '9. Tab. Shelcal 500', enTime: '🌤️ Afternoon', hiTime: '🌤️ दोपहर के खाने के बाद (Afternoon)', enDesc: 'Calcium + Vitamin D3 supplement for strong bones.', hiDesc: 'हड्डियों की मजबूती के लिए कैल्शियम और विटामिन D3 है।', enBadge: 'After Meal', hiBadge: 'खाने के बाद लेनी है (After Food)', type: 'after' },
+        { id: 'mont', name: '10. Tab. Montair-LC', enTime: '🌙 Night', hiTime: '🌙 रात को (Night)', enDesc: 'Relieves allergy, sneezing, and cold symptoms.', hiDesc: 'एलर्जी, छींक और जुकाम से राहत देने की दवाई है।', enBadge: 'After Dinner', hiBadge: 'रात के खाने के बाद लें (Night)', type: 'after' }
       ],
       lab: [
-        { id: 'hba1c', name: 'HbA1c (3-Month Sugar): 7.4%',
-          enTime: '🩸 Borderline High (Target < 6.5%)', hiTime: '🩸 थोड़ी बढ़ी हुई है (Target < 6.5%)',
-          enDesc: 'Shows average blood sugar over the last 3 months is slightly elevated.',
-          hiDesc: 'पिछले 3 महीने की औसत शुगर थोड़ी बढ़ी हुई है (Borderline High)।',
-          enBadge: 'Needs Diet & Doctor Review', hiBadge: 'मीठा कम करें और डॉक्टर को दिखाएं', type: 'alert' },
-        { id: 'vitd', name: 'Vitamin D Total: 14 ng/mL',
-          enTime: '🦴 Low (Normal: 30–100)', hiTime: '🦴 कमी है (Normal: 30–100)',
-          enDesc: 'Low Vitamin D can cause tiredness, bone pain, and weakness.',
-          hiDesc: 'विटामिन D की कमी है, इससे थकान और हड्डियों में दर्द होता है।',
-          enBadge: 'Deficient — Needs Supplement', hiBadge: 'कमी है — सप्लीमेंट की ज़रूरत है', type: 'before' },
-        { id: 'hb', name: 'Hemoglobin (Hb): 13.2 g/dL',
-          enTime: '✅ Normal Range (12–16)', hiTime: '✅ बिल्कुल नॉर्मल है (12–16)',
-          enDesc: 'Your blood oxygen and iron levels are healthy.',
-          hiDesc: 'आपका खून और हीमोग्लोबिन बिल्कुल स्वस्थ है।',
-          enBadge: 'Normal', hiBadge: 'बिल्कुल सामान्य (Normal)', type: 'after' }
+        { id: 'hba1c', name: 'HbA1c (3-Month Sugar): 7.4%', enTime: '🩸 Borderline High (Target < 6.5%)', hiTime: '🩸 थोड़ी बढ़ी हुई है (Target < 6.5%)', enDesc: 'Shows average blood sugar over the last 3 months is slightly elevated.', hiDesc: 'पिछले 3 महीने की औसत शुगर थोड़ी बढ़ी हुई है (Borderline High)।', enBadge: 'Needs Diet & Doctor Review', hiBadge: 'मीठा कम करें और डॉक्टर को दिखाएं', type: 'alert' },
+        { id: 'vitd', name: 'Vitamin D Total: 14 ng/mL', enTime: '🦴 Low (Normal: 30–100)', hiTime: '🦴 कमी है (Normal: 30–100)', enDesc: 'Low Vitamin D can cause tiredness, bone pain, and weakness.', hiDesc: 'विटामिन D की कमी है, इससे थकान और हड्डियों में दर्द होता है।', enBadge: 'Deficient — Needs Supplement', hiBadge: 'कमी है — सप्लीमेंट की ज़रूरत है', type: 'before' },
+        { id: 'hb', name: 'Hemoglobin (Hb): 13.2 g/dL', enTime: '✅ Normal Range (12–16)', hiTime: '✅ बिल्कुल नॉर्मल है (12–16)', enDesc: 'Your blood oxygen and iron levels are healthy.', hiDesc: 'आपका खून और हीमोग्लोबिन बिल्कुल स्वस्थ है।', enBadge: 'Normal', hiBadge: 'बिल्कुल सामान्य (Normal)', type: 'after' }
       ]
     };
 
     function toggleLang() {
       isHinglish = !isHinglish;
-Use code with caution.
-document.getElementById('langBtn').innerText = isHinglish ? 'English Mode' : 'हिंदी / Hinglish';
-document.getElementById('uploadTxt').innerText = isHinglish ? 'पर्चा अपलोड करें' : 'Upload Photo';
-document.getElementById('sampleTxt').innerText = isHinglish ? '💊 10 दवाइयां' : '💊 10 Medicines';
-document.getElementById('labTxt').innerText = isHinglish ? '🩸 जांच रिपोर्ट' : '🩸 Lab Report';
-document.getElementById('micBtn').innerText = isHinglish ? '🎤 बोलकर पूछें (Hindi / English)' : '🎤 Tap & Ask in Hindi or English';
-document.getElementById('discTxt').innerText = isHinglish ? 'केवल जानकारी के लिए — कृपया अपने डॉक्टर से सलाह जरूर लें।' : 'For clarity only — always confirm dosages with your doctor.';
-if (document.getElementById('medSection').style.display === 'block') {
-document.getElementById('waBtn').innerText = isHinglish ? '📲 WhatsApp के लिए हिंदी/English में कॉपी करें' : '📲 Copy Summary for WhatsApp';
-renderAll();
-}
-}
-function loadDataset(mode) {
-currentMode = mode;
-document.getElementById('medSection').style.display = 'block';
-document.getElementById('answerBox').style.display = 'none';
-document.getElementById('waBtn').innerText = isHinglish ? '📲 WhatsApp के लिए हिंदी/English में कॉपी करें' : '📲 Copy Summary for WhatsApp';
-renderAll();
-const msg = mode === 'lab'
-? (isHinglish ? 'आपकी ब्लड रिपोर्ट तैयार है। विटामिन डी कम है और शुगर थोड़ी बढ़ी हुई है।' : 'Your blood report is ready. Vitamin D is low and HbA1c sugar is slightly high.')
-: (isHinglish ? 'आपकी 10 दवाइयां स्कैन हो गई हैं। कोई भी सवाल बोलकर पूछें।' : 'Your 10 medicines are ready. Tap the mic to ask any question.');
-speak(msg);
-}
-function handleUpload(e) {
-const file = e.target.files.item(0);
-if (!file) return;
-const img = document.getElementById('preview-img');
-const scanBox = document.getElementById('scanBox');
-img.src = URL.createObjectURL(file);
-img.style.display = 'block';
-scanBox.style.display = 'block';
-scanBox.innerText = isHinglish ? '🔍 पर्चा स्कैन हो रहा है...' : '🔍 Scanning prescription & extracting medicines...';
-setTimeout(() => {
-scanBox.style.display = 'none';
-loadDataset('prescription');
-}, 900);
-}
-function renderAll(highlightId = '') {
-const chipBox = document.getElementById('chipBox');
-chipBox.innerHTML = currentMode === 'prescription'
-? <button class="chip" onclick="askQuery('before food')">${isHinglish ? '❓ खाली पेट कौनसी लेनी है?' : '❓ Which is before food?'}</button> <button class="chip" onclick="askQuery('sugar')">${isHinglish ? '❓ शुगर की दवाई कौनसी है?' : '❓ Sugar medicine timing?'}</button> <button class="chip" onclick="askQuery('cholesterol')">${isHinglish ? '❓ कोलेस्ट्रॉल की दवाई कब लें?' : '❓ Cholesterol pill timing?'}</button>
-: <button class="chip" onclick="askQuery('sugar report')">${isHinglish ? '❓ क्या मेरी शुगर बढ़ी हुई है?' : '❓ Is my sugar high?'}</button> <button class="chip" onclick="askQuery('vitamin')">${isHinglish ? '❓ विटामिन D रिपोर्ट समझाएं?' : '❓ Explain Vitamin D?'}</button>;
-const container = document.getElementById('cards');
-container.innerHTML = datasets.prescription.map(m => `
+      document.getElementById('langBtn').innerText = isHinglish ? 'English Mode' : 'हिंदी / Hinglish';
+      document.getElementById('uploadTxt').innerText = isHinglish ? 'पर्चा अपलोड करें' : 'Upload Photo';
+      document.getElementById('sampleTxt').innerText = isHinglish ? '💊 10 दवाइयां' : '💊 10 Medicines';
+      document.getElementById('labTxt').innerText = isHinglish ? '🩸 जांच रिपोर्ट' : '🩸 Lab Report';
+      document.getElementById('micBtn').innerText = isHinglish ? '🎤 बोलकर पूछें (Hindi / English)' : '🎤 Tap & Ask in Hindi or English';
+      document.getElementById('discTxt').innerText = isHinglish ? 'केवल जानकारी के लिए — कृपया अपने डॉक्टर से सलाह जरूर लें।' : 'For clarity only — always confirm dosages with your doctor.';
+      if (document.getElementById('medSection').style.display === 'block') {
+        document.getElementById('waBtn').innerText = isHinglish ? '📲 WhatsApp के लिए हिंदी/English में कॉपी करें' : '📲 Copy Summary for WhatsApp';
+        renderAll();
+      }
+    }
 
-${m.name}
-${isHinglish ? m.hiTime : m.enTime}
-${isHinglish ? m.hiDesc : m.enDesc}
-${isHinglish ? m.hiBadge : m.enBadge}
+    function loadDataset(mode) {
+      currentMode = mode;
+      document.getElementById('medSection').style.display = 'block';
+      document.getElementById('answerBox').style.display = 'none';
+      renderAll();
+      const msg = mode === 'lab' 
+        ? (isHinglish ? 'आपकी रिपोर्ट तैयार है।' : 'Your report is ready.') 
+        : (isHinglish ? 'दवाइयां तैयार हैं।' : 'Medicines ready.');
+      speak(msg);
+    }
 
-).join(''); if (currentMode === 'lab') { container.innerHTML = datasets.lab.map(m => 
+    function handleUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('preview-img');
+      const scanBox = document.getElementById('scanBox');
+      img.src = URL.createObjectURL(file);
+      img.style.display = 'block';
+      scanBox.style.display = 'block';
+      scanBox.innerText = isHinglish ? '🔍 स्कैन हो रहा है...' : '🔍 Scanning...';
+      setTimeout(() => {
+        scanBox.style.display = 'none';
+        loadDataset('prescription');
+      }, 900);
+    }
 
-${m.name}
-${isHinglish ? m.hiTime : m.enTime}
-${isHinglish ? m.hiDesc : m.enDesc}
-${isHinglish ? m.hiBadge : m.enBadge}
+    function renderAll(highlightId = '') {
+      const chipBox = document.getElementById('chipBox');
+      chipBox.innerHTML = currentMode === 'prescription'
+        ? `<button class="chip" onclick="askQuery('before food')">${isHinglish ? '❓ खाली पेट कौनसी लेनी है?' : '❓ Which is before food?'}</button> <button class="chip" onclick="askQuery('sugar')">${isHinglish ? '❓ शुगर की दवाई कौनसी है?' : '❓ Sugar medicine timing?'}</button>`
+        : `<button class="chip" onclick="askQuery('sugar report')">${isHinglish ? '❓ क्या मेरी शुगर बढ़ी हुई है?' : '❓ Is my sugar high?'}</button>`;
+      
+      const container = document.getElementById('cards');
+      const activeData = currentMode === 'prescription' ? datasets.prescription : datasets.lab;
+      
+      container.innerHTML = activeData.map(m => `
+        <div class="card ${highlightId === m.id ? 'highlight' : ''}" id="card-${m.id}">
+          <h3>${m.name}</h3>
+          <div style="font-weight:bold; color:#0f766e; margin-bottom:4px;">${isHinglish ? m.hiTime : m.enTime}</div>
+          <div style="font-size:0.95rem; color:#475569;">${isHinglish ? m.hiDesc : m.enDesc}</div>
+          <div class="badge ${m.type}">${isHinglish ? m.hiBadge : m.enBadge}</div>
+        </div>
+      `).join('');
 
-`).join('');
-}
-if (highlightId) {
-const el = document.getElementById('card-' + highlightId);
-if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-}
-}
-function askQuery(q) {
-document.getElementById('medSection').style.display = 'block';
-q = q.toLowerCase();
-let reply = '', target = '';
-if (q.includes('vitamin') || q.includes('bone') || q.includes('थकान')) {
-currentMode = 'lab'; target = 'vitd';
-reply = isHinglish ? 'आपका विटामिन D 14 है जो कम है। इसके लिए डॉक्टर से सप्लीमेंट पूछें।' : 'Your Vitamin D is 14, which is low. Ask your doctor for a weekly supplement.';
-} else if (q.includes('hba1c') || q.includes('report') || (currentMode === 'lab' && (q.includes('sugar') || q.includes('शुगर')))) {
-currentMode = 'lab'; target = 'hba1c';
-reply = isHinglish ? 'आपकी 3 महीने की शुगर HbA1c 7.4 प्रतिशत है, जो थोड़ी बढ़ी हुई है।' : 'Your 3-month HbA1c sugar is 7.4 percent, which is slightly above normal.';
-} else if (q.includes('before') || q.includes('khali') || q.includes('खाली') || q.includes('pan') || q.includes('thyroid')) {
-currentMode = 'prescription'; target = 'pan';
-reply = isHinglish ? 'Pan-D और Thyronorm दोनों सुबह खाली पेट लेनी हैं, नाश्ते से पहले।' : 'Both Pan-D and Thyronorm must be taken on an empty stomach in the morning.';
-} else if (q.includes('sugar') || q.includes('शुगर') || q.includes('diabetes') || q.includes('glycomet')) {
-currentMode = 'prescription'; target = 'gly';
-reply = isHinglish ? 'Glycomet GP 1 शुगर की दवाई है। इसे सुबह और रात खाने से तुरंत पहले लें।' : 'Glycomet GP 1 is for diabetes. Take it right before breakfast and dinner.';
-} else if (q.includes('bp') || q.includes('pressure') || q.includes('telma')) {
-currentMode = 'prescription'; target = 'tel';
-reply = isHinglish ? 'Telma 40 ब्लड प्रेशर के लिए है। इसे रोज़ सुबह नाश्ते के बाद लें।' : 'Telma 40 controls blood pressure. Take one tablet every morning after breakfast.';
-} else if (q.includes('cholesterol') || q.includes('कोलेस्ट्रॉल') || q.includes('atorva')) {
-currentMode = 'prescription'; target = 'ator';
-reply = isHinglish ? 'Atorva 10mg कोलेस्ट्रॉल के लिए है। इसे रोज़ रात को खाने के बाद लें।' : 'Atorva 10mg controls cholesterol. Take it at night after dinner.';
-} else if (q.includes('calcium') || q.includes('shelcal') || q.includes('हड्डी')) {
-currentMode = 'prescription'; target = 'shel';
-reply = isHinglish ? 'Shelcal 500 कैल्शियम की दवाई है। इसे दोपहर के खाने के बाद लें।' : 'Shelcal 500 is a calcium supplement. Take it after lunch.';
-} else if (q.includes('allergy') || q.includes('cold') || q.includes('montair') || q.includes('जुकाम')) {
-currentMode = 'prescription'; target = 'mont';
-reply = isHinglish ? 'Montair-LC एलर्जी और जुकाम के लिए है। इसे रात के खाने के बाद लें।' : 'Montair-LC relieves allergy and cold symptoms. Take it after dinner.';
-} else if (q.includes('fever') || q.includes('dolo') || q.includes('बुखार')) {
-currentMode = 'prescription'; target = 'dolo';
-reply = isHinglish ? 'Dolo 650 बुखार और दर्द के लिए है। इसे खाना खाने के बाद लें।' : 'Dolo 650 is for fever and body pain. Always take it after food.';
-} else {
-reply = isHinglish ? 'माफ़ कीजिए, क्या आप BP, शुगर, कोलेस्ट्रॉल, या थायरॉइड की दवाई के बारे में पूछ रहे हैं?' : 'I want to be 100% sure—are you asking about your BP, Sugar, Cholesterol, or Thyroid medicine?';
-}
-renderAll(target);
-const box = document.getElementById('answerBox');
-box.style.display = 'block';
-box.innerText = '🗣️ ' + reply;
-speak(reply);
-}
-function speak(text) {
-if (!('speechSynthesis' in window)) return;
-window.speechSynthesis.cancel();
-const u = new SpeechSynthesisUtterance(text);
-const voices = window.speechSynthesis.getVoices();
-const preferred = isHinglish
-? (voices.find(v => v.lang.includes('hi-IN') && v.name.includes('Google')) || voices.find(v => v.lang.includes('hi-IN')))
-: (voices.find(v => v.lang.includes('en-IN') && v.name.includes('Google')) || voices.find(v => v.lang.includes('en-IN')));
-if (preferred) u.voice = preferred;
-u.lang = isHinglish ? 'hi-IN' : 'en-IN';
-u.rate = 0.95;
-window.speechSynthesis.speak(u);
-}
-if ('speechSynthesis' in window) window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
-function startVoice() {
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!SR) { askQuery('before food'); return; }
-const rec = new SR();
-rec.lang = isHinglish ? 'hi-IN' : 'en-IN';
-const btn = document.getElementById('micBtn');
-btn.classList.add('listening');
-btn.innerText = isHinglish ? '🔴 सुन रहा हूँ... बोलिए' : '🔴 Listening... Speak now';
-rec.onresult = (e) => {
-const spoken = e.results.item(0).item(0).transcript;
-askQuery(spoken);
-};
-rec.onerror = () => {
-btn.classList.remove('listening');
-btn.innerText = isHinglish ? '🎤 बोलकर पूछें (Hindi / English)' : '🎤 Tap & Ask in Hindi or English';
-askQuery('before food');
-};
-rec.onend = () => {
-btn.classList.remove('listening');
-btn.innerText = isHinglish ? '🎤 बोलकर पूछें (Hindi / English)' : '🎤 Tap & Ask in Hindi or English';
-};
-rec.start();
-}
-function shareWhatsApp() {
-const msg = isHinglish
-? "💊 DawaiDost दवाई सूची (10 Medicines Schedule)\n\n1. Pan-D & Thyronorm: ☀️ सुबह खाली पेट (Empty Stomach)\n2. Telma 40 (BP): ☀️ नाश्ते के बाद (After Breakfast)\n3. Glycomet-GP (Sugar): ☀️ सुबह और 🌙 रात खाने से पहले (Before Meals)\n4. Augmentin 625: ☀️ सुबह और 🌙 रात खाने के बाद (After Food)\n5. Ecosprin 75 & Shelcal 500: 🌤️ दोपहर खाने के बाद (After Lunch)\n6. Atorva 10 & Montair-LC: 🌙 रात खाने के बाद (After Dinner)\n7. Dolo 650: बुखार/दर्द होने पर खाने के बाद (SOS)\n\n_DawaiDost द्वारा तैयार — डॉक्टर की सलाह जरूर लें।"
-: "💊 DawaiDost Health Summary (10 Medicines)\n\n1. Pan-D & Thyronorm: ☀️ Morning Empty Stomach\n2. Telma 40 (BP): ☀️ After Breakfast\n3. Glycomet-GP (Sugar): ☀️ Morning & 🌙 Night Before Meals\n4. Augmentin 625: ☀️ Morning & 🌙 Night After Food\n5. Ecosprin 75 & Shelcal 500: 🌤️ After Lunch\n6. Atorva 10 & Montair-LC: 🌙 After Dinner\n7. Dolo 650: Fever/Pain After Food (SOS)\n\n_Generated via DawaiDost — Confirm dosages with your doctor.";
-navigator.clipboard.writeText(msg);
-document.getElementById('waBtn').innerText = isHinglish ? '✅ कॉपी हो गया! WhatsApp में पेस्ट करें' : '✅ Copied! Paste in WhatsApp';
-setTimeout(() => {
-document.getElementById('waBtn').innerText = isHinglish ? '📲 WhatsApp के लिए हिंदी/English में कॉपी करें' : '📲 Copy Summary for WhatsApp';
-}, 2500);
-}
+      if (highlightId) {
+        const el = document.getElementById('card-' + highlightId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    function askQuery(q) {
+      document.getElementById('medSection').style.display = 'block';
+      q = q.toLowerCase();
+      let reply = '', target = '';
+      if (q.includes('before') || q.includes('khali')) { target = 'pan'; reply = isHinglish ? 'Pan-D और Thyronorm खाली पेट लें।' : 'Take Pan-D and Thyronorm empty stomach.'; }
+      else if (q.includes('sugar')) { target = 'gly'; reply = isHinglish ? 'Glycomet खाने से पहले लें।' : 'Take Glycomet before meals.'; }
+      else { reply = isHinglish ? 'दवाई के समय के लिए पूछें।' : 'Ask about medicine timings.'; }
+      
+      renderAll(target);
+      const box = document.getElementById('answerBox');
+      box.style.display = 'block';
+      box.innerText = '🗣️ ' + reply;
+      speak(reply);
+    }
+
+    function speak(text) {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = isHinglish ? 'hi-IN' : 'en-IN';
+      window.speechSynthesis.speak(u);
+    }
+
+    function startVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { askQuery('before food'); return; }
+      const rec = new SR();
+      rec.lang = isHinglish ? 'hi-IN' : 'en-IN';
+      const btn = document.getElementById('micBtn');
+      btn.classList.add('listening');
+      rec.onresult = (e) => { askQuery(e.results[0][0].transcript); };
+      rec.onend = () => { btn.classList.remove('listening'); };
+      rec.start();
+    }
+
+    function shareWhatsApp() {
+      const msg = isHinglish ? "DawaiDost: दवाइयां चेक करें।" : "DawaiDost: Check your medicines.";
+      navigator.clipboard.writeText(msg);
+      document.getElementById('waBtn').innerText = '✅ Copied!';
+      setTimeout(() => { document.getElementById('waBtn').innerText = '📲 Copy Summary'; }, 2000);
+    }
+  </script>
+</body>
+</html>
