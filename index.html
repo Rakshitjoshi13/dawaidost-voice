@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DawaiDost — Voice Medical Companion</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f0fdfa; color: #0f172a; padding-bottom: 130px; }
+    header { background: #0f766e; color: white; padding: 16px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    header h1 { margin: 0; font-size: 1.4rem; }
+    .lang-btn { background: #ccfbf1; color: #0f766e; border: none; padding: 8px 14px; border-radius: 20px; font-weight: bold; font-size: 0.95rem; cursor: pointer; }
+    .container { max-width: 600px; margin: 20px auto; padding: 0 16px; }
+    .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .btn-primary { background: #0f766e; color: white; border: none; padding: 16px; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; text-align: center; }
+    .btn-secondary { background: white; color: #0f766e; border: 2px solid #0f766e; padding: 16px; border-radius: 12px; font-size: 1.05rem; font-weight: bold; cursor: pointer; }
+    .card { background: white; border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 3px solid transparent; transition: 0.2s; }
+    .card.highlight { border-color: #f59e0b; background: #fffbeb; }
+    .card h3 { margin: 0 0 6px; font-size: 1.25rem; color: #0f766e; }
+    .badge { display: inline-block; padding: 5px 12px; border-radius: 8px; font-weight: bold; font-size: 0.9rem; margin-top: 8px; }
+    .before { background: #fef3c7; color: #b45309; }
+    .after { background: #dcfce7; color: #15803d; }
+    .answer-box { background: #e0f2fe; border-left: 5px solid #0284c7; padding: 14px; border-radius: 10px; margin-bottom: 16px; font-size: 1.1rem; display: none; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .chip { background: white; border: 1px solid #99f6e4; padding: 8px 12px; border-radius: 20px; font-size: 0.9rem; cursor: pointer; color: #0f766e; font-weight: 600; }
+    .wa-btn { width: 100%; background: #16a34a; color: white; border: none; padding: 15px; border-radius: 12px; font-size: 1.1rem; font-weight: bold; cursor: pointer; margin-top: 8px; }
+    .mic-bar { position: fixed; bottom: 0; left: 0; right: 0; background: white; padding: 12px 16px; box-shadow: 0 -4px 12px rgba(0,0,0,0.08); text-align: center; }
+    .mic-btn { background: #dc2626; color: white; border: none; padding: 14px 28px; border-radius: 30px; font-size: 1.1rem; font-weight: bold; cursor: pointer; width: 100%; max-width: 420px; }
+    .mic-btn.listening { background: #ea580c; }
+    .disclaimer { font-size: 0.8rem; color: #64748b; margin-top: 6px; }
+    #preview-img { max-width: 100%; max-height: 150px; border-radius: 10px; display: none; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💊 DawaiDost</h1>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">Hinglish Mode</button>
+  </header>
+
+  <div class="container">
+    <div class="action-grid">
+      <label class="btn-primary">
+        📷 <span id="uploadTxt">Upload Prescription</span>
+        <input type="file" accept="image/*" hidden onchange="handleUpload(event)" />
+      </label>
+      <button class="btn-secondary" onclick="loadSample()" id="sampleTxt">⚡ Try Sample</button>
+    </div>
+
+    <img id="preview-img" alt="Prescription Preview" />
+    <div id="answerBox" class="answer-box"></div>
+
+    <div id="medSection" style="display:none;">
+      <div class="chips">
+        <button class="chip" onclick="askQuery('before food')">❓ Which is before food?</button>
+        <button class="chip" onclick="askQuery('fever')">❓ Dolo kis kaam aati hai?</button>
+        <button class="chip" onclick="askQuery('infection')">❓ Antibiotic timing?</button>
+      </div>
+      <div id="cards"></div>
+      <button class="wa-btn" onclick="shareWhatsApp()" id="waBtn">📲 Copy Schedule for WhatsApp</button>
+    </div>
+  </div>
+
+  <div class="mic-bar">
+    <button class="mic-btn" id="micBtn" onclick="startVoice()">🎤 Tap & Ask in Hindi or English</button>
+    <div class="disclaimer">For clarity only — always confirm dosages with your doctor.</div>
+  </div>
+
+  <script>
+    let isHinglish = false;
+    const meds = [
+      { id: 'pan', name: 'Tab. Pan-D', timing: '☀️ Morning (Subah)',
+        enDesc: 'Protects your stomach from acidity before heavy medicines.',
+        hiDesc: 'Gas aur acidity se bachane ke liye hai.',
+        enBadge: 'Before Food (Empty Stomach)', hiBadge: 'Subah Khali Pet Leni Hai', type: 'before' },
+      { id: 'aug', name: 'Tab. Augmentin 625', timing: '☀️ Morning & 🌙 Night',
+        enDesc: 'Antibiotic to cure throat and chest infection.',
+        hiDesc: 'Gale aur seene ke infection ko theek karne ki antibiotic hai.',
+        enBadge: 'After Food', hiBadge: 'Khane Ke Baad Leni Hai', type: 'after' },
+      { id: 'dolo', name: 'Tab. Dolo 650', timing: '☀️ Morning • 🌤️ Noon • 🌙 Night',
+        enDesc: 'Reduces fever and body pain.',
+        hiDesc: 'Bukhar aur badan dard kam karne ke liye hai.',
+        enBadge: 'After Food (SOS)', hiBadge: 'Khane Ke Baad (Bukhar Hone Par)', type: 'after' }
+    ];
+
+    function toggleLang() {
+      isHinglish = !isHinglish;
+      document.getElementById('langBtn').innerText = isHinglish ? 'English Mode' : 'Hinglish Mode';
+      document.getElementById('uploadTxt').innerText = isHinglish ? 'Parcha Upload Karein' : 'Upload Prescription';
+      document.getElementById('sampleTxt').innerText = isHinglish ? '⚡ Sample Dekhein' : '⚡ Try Sample';
+      if (document.getElementById('medSection').style.display === 'block') renderCards();
+    }
+
+    function loadSample() {
+      document.getElementById('medSection').style.display = 'block';
+      renderCards();
+      speak(isHinglish ? 'Aapki 3 dawaiyan scan ho gayi hain. Koi bhi sawal poochein.' : 'Your 3 medicines are ready. Tap the mic to ask any question.');
+    }
+
+    function handleUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('preview-img');
+      img.src = URL.createObjectURL(file);
+      img.style.display = 'block';
+      loadSample();
+    }
+
+    function renderCards(highlightId = '') {
+      const container = document.getElementById('cards');
+      container.innerHTML = meds.map(m => `
+        <div class="card ${highlightId === m.id ? 'highlight' : ''}">
+          <h3>${m.name}</h3>
+          <div><strong>${m.timing}</strong></div>
+          <p style="margin:8px 0;font-size:1.05rem;">${isHinglish ? m.hiDesc : m.enDesc}</p>
+          <span class="badge ${m.type}">${isHinglish ? m.hiBadge : m.enBadge}</span>
+        </div>
+      `).join('');
+    }
+
+    function askQuery(q) {
+      document.getElementById('medSection').style.display = 'block';
+      q = q.toLowerCase();
+      let reply = '', target = '';
+      if (q.includes('before') || q.includes('khali') || q.includes('pan') || q.includes('acidity')) {
+        target = 'pan';
+        reply = isHinglish ? 'Pan-D subah khali pet leni hai, nashte se 30 minute pehle.' : 'Take Pan-D on an empty stomach in the morning, 30 minutes before breakfast.';
+      } else if (q.includes('fever') || q.includes('dolo') || q.includes('bukhar') || q.includes('kaam')) {
+        target = 'dolo';
+        reply = isHinglish ? 'Dolo 650 bukhar aur dard ke liye hai. Ise khane ke baad lein.' : 'Dolo 650 is for fever and body ache. Take it after food.';
+      } else if (q.includes('aug') || q.includes('infection') || q.includes('antibiotic')) {
+        target = 'aug';
+        reply = isHinglish ? 'Augmentin 625 subah aur raat khane ke baad leni hai.' : 'Take Augmentin 625 twice daily, morning and night, strictly after food.';
+      } else {
+        reply = isHinglish ? 'Maaf kijiye, kya aap Pan-D, Augmentin, ya Dolo ke baare mein pooch rahe hain?' : 'Sorry, I did not catch that clearly. Did you mean Pan-D, Augmentin, or Dolo?';
+      }
+      renderCards(target);
+      const box = document.getElementById('answerBox');
+      box.style.display = 'block';
+      box.innerText = '🗣️ ' + reply;
+      speak(reply);
+    }
+
+    function speak(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-IN';
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function startVoice() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { askQuery('before food'); return; }
+      const rec = new SR();
+      rec.lang = 'en-IN';
+      const btn = document.getElementById('micBtn');
+      btn.classList.add('listening');
+      btn.innerText = '🔴 Listening... Speak now';
+      rec.onresult = (e) => askQuery(e.results[0][0].transcript);
+      rec.onend = () => { btn.classList.remove('listening'); btn.innerText = '🎤 Tap & Ask in Hindi or English'; };
+      rec.start();
+    }
+
+    function shareWhatsApp() {
+      const msg = "💊 *DawaiDost Medicine Schedule*\n\n1. *Pan-D*: ☀️ Morning (Before Food / Khali Pet)\n2. *Augmentin 625*: ☀️ Morning & 🌙 Night (After Food)\n3. *Dolo 650*: Fever/Pain (After Food)";
+      navigator.clipboard.writeText(msg);
+      document.getElementById('waBtn').innerText = '✅ Copied! Paste in WhatsApp';
+      setTimeout(() => document.getElementById('waBtn').innerText = '📲 Copy Schedule for WhatsApp', 2500);
+    }
+  </script>
+</body>
+</html>
