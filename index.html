@@ -167,7 +167,7 @@ const msg = mode === 'lab'
 speak(msg);
 }
 function handleUpload(e) {
-const file = e.target.files[0];
+const file = e.target.files.item(0);
 if (!file) return;
 const img = document.getElementById('preview-img');
 const scanBox = document.getElementById('scanBox');
@@ -186,7 +186,14 @@ chipBox.innerHTML = currentMode === 'prescription'
 ? <button class="chip" onclick="askQuery('before food')">${isHinglish ? '❓ खाली पेट कौनसी लेनी है?' : '❓ Which is before food?'}</button> <button class="chip" onclick="askQuery('sugar')">${isHinglish ? '❓ शुगर की दवाई कौनसी है?' : '❓ Sugar medicine timing?'}</button> <button class="chip" onclick="askQuery('cholesterol')">${isHinglish ? '❓ कोलेस्ट्रॉल की दवाई कब लें?' : '❓ Cholesterol pill timing?'}</button>
 : <button class="chip" onclick="askQuery('sugar report')">${isHinglish ? '❓ क्या मेरी शुगर बढ़ी हुई है?' : '❓ Is my sugar high?'}</button> <button class="chip" onclick="askQuery('vitamin')">${isHinglish ? '❓ विटामिन D रिपोर्ट समझाएं?' : '❓ Explain Vitamin D?'}</button>;
 const container = document.getElementById('cards');
-container.innerHTML = datasets[currentMode].map(m => `
+container.innerHTML = datasets.prescription.map(m => `
+
+${m.name}
+${isHinglish ? m.hiTime : m.enTime}
+${isHinglish ? m.hiDesc : m.enDesc}
+${isHinglish ? m.hiBadge : m.enBadge}
+
+).join(''); if (currentMode === 'lab') { container.innerHTML = datasets.lab.map(m => 
 
 ${m.name}
 ${isHinglish ? m.hiTime : m.enTime}
@@ -194,6 +201,7 @@ ${isHinglish ? m.hiDesc : m.enDesc}
 ${isHinglish ? m.hiBadge : m.enBadge}
 
 `).join('');
+}
 if (highlightId) {
 const el = document.getElementById('card-' + highlightId);
 if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -261,7 +269,10 @@ rec.lang = isHinglish ? 'hi-IN' : 'en-IN';
 const btn = document.getElementById('micBtn');
 btn.classList.add('listening');
 btn.innerText = isHinglish ? '🔴 सुन रहा हूँ... बोलिए' : '🔴 Listening... Speak now';
-rec.onresult = (e) => askQuery(e.results[0][0].transcript);
+rec.onresult = (e) => {
+const spoken = e.results.item(0).item(0).transcript;
+askQuery(spoken);
+};
 rec.onerror = () => {
 btn.classList.remove('listening');
 btn.innerText = isHinglish ? '🎤 बोलकर पूछें (Hindi / English)' : '🎤 Tap & Ask in Hindi or English';
